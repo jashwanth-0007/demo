@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% block title %}Participant Portal | NeuralX 2027{% endblock %}{% block content %}
+<section class="portal"><div class="eyebrow">PARTICIPANT WORKSPACE</div><h1>Your NeuralX journey.</h1><p class="muted">Sign in with Google to register your team and manage submissions.</p><div id="authBox" class="panel"><button class="btn primary" onclick="signIn()">Continue with Google ↗</button><p class="hint">Use the Google account of your team leader. The confirmation email will be sent to this account.</p></div>
+<div id="participantApp" class="hidden">
+<div class="panel"><div class="panel-title"><div><div class="eyebrow">STAGE 01</div><h2>Team registration</h2></div><span class="tag">2–4 MEMBERS</span></div><label>Choose your domain</label><select id="domain"><option value="">Select domain</option><option>AI & Data Science</option><option>Full Stack Development</option><option>Cybersecurity</option><option>HealthTech</option><option>Open Innovation</option></select><div id="members"></div><div class="actions"><button class="btn ghost" id="addMember">+ Add member</button><button class="btn primary" id="registerTeam">Register team ↗</button></div><p id="registerMsg" class="hint"></p></div>
+<div class="panel"><div class="panel-title"><div><div class="eyebrow">STAGE 02–04</div><h2>Your registered teams</h2></div><button class="btn ghost small" id="refreshTeams">Refresh</button></div><div id="teamList"><p class="muted">No teams loaded yet.</p></div></div>
+</div></section>
+{% endblock %}{% block scripts %}<script src="{{ url_for('static', filename='js/participant.js') }}"></script>{% endblock %}
+<div class="certificate-card">
+    <h3>NeuralX 2027 E-Certificate</h3>
+
+    <p>
+        Teams that have submitted their first-round PPT
+        can download their E-Certificate.
+    </p>
+
+    <button id="downloadCertificate">
+        Download E-Certificate
+    </button>
+
+    <p id="certificateDownloadMessage"></p>
+</div>
+<div class="template-card">
+    <h3>Official PPT Template</h3>
+
+    <p>Download the official NeuralX 2027 presentation template.</p>
+
+    <button id="downloadTemplate">
+        Download PPT Template
+    </button>
+
+    <p id="templateDownloadMessage"></p>
+</div>
+<div class="payment-card">
+    <h2>Hackathon Registration Payment</h2>
+
+    <p>Team Registration Fee: <strong>₹400</strong></p>
+
+    <div id="paymentQRContainer">
+        <p>Loading payment QR...</p>
+    </div>
+
+    <p>Scan the QR code to complete your team payment.</p>
+</div>

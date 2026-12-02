@@ -1,0 +1,61 @@
+{% extends "base.html" %}{% block title %}Private Admin | NeuralX 2027{% endblock %}{% block content %}
+<section class="portal"><div class="eyebrow">RESTRICTED ACCESS</div><h1>Control room.</h1><p class="muted">This workspace is private and accessible only to approved administrator accounts.</p><div id="adminLogin" class="panel"><button class="btn primary" onclick="signIn()">Admin sign in with Google ↗</button></div><div id="adminApp" class="hidden"><div id="stats" class="stats"></div><div class="panel"><div class="panel-title"><h2>Team registrations</h2><button class="btn ghost small" id="loadTeams">Refresh data</button></div><div class="table-wrap"><table><thead><tr><th>Team</th><th>Domain / Problem</th><th>Members</th><th>PPT</th><th>Payment</th><th>Status / Actions</th></tr></thead><tbody id="teamsBody"></tbody></table></div></div><div class="panel"><div class="eyebrow">COMMUNICATION</div><h2>Bulk email</h2><div class="form-grid"><div><label>Recipients</label><select id="emailGroup"><option value="all">All registered teams</option><option value="shortlisted">Shortlisted teams</option><option value="selected">Selected teams</option></select></div><div><label>Subject</label><input id="emailSubject" placeholder="NeuralX 2027 update"></div></div><label>Message</label><textarea id="emailBody" rows="5" placeholder="Write your announcement..."></textarea><button class="btn primary" id="sendBulk">Send email ↗</button><p id="emailMsg" class="hint"></p></div></div></section>
+{% endblock %}{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}
+<div class="admin-card">
+    <h3>E-Certificate Management</h3>
+
+    <p>
+        Upload or replace the official NeuralX 2027
+        participant E-Certificate.
+    </p>
+
+    <form id="certificateForm">
+        <input
+            type="file"
+            id="certificateFile"
+            accept=".pdf,application/pdf"
+            required
+        >
+
+        <button type="submit">
+            Upload E-Certificate
+        </button>
+    </form>
+
+    <p id="certificateMessage"></p>
+</div>
+<div class="admin-card">
+    <h3>PPT Template Management</h3>
+
+    <p>Upload or replace the official hackathon PPT template.</p>
+
+    <form id="templateForm">
+        <input
+            type="file"
+            id="templateFile"
+            accept=".pptx"
+            required
+        >
+
+        <button type="submit">Upload PPT Template</button>
+    </form>
+
+    <p id="templateMessage"></p>
+</div>
+<div class="admin-card">
+    <h3>Payment QR Management</h3>
+    <p>Upload or replace the payment QR code shown to participants.</p>
+
+    <form id="paymentQRForm">
+        <input
+            type="file"
+            id="paymentQRFile"
+            accept=".png,.jpg,.jpeg,.webp"
+            required
+        >
+
+        <button type="submit">Upload Payment QR</button>
+    </form>
+
+    <p id="paymentQRMessage"></p>
+</div>
